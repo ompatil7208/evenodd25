@@ -1,0 +1,66 @@
+<html>
+	<head>
+		<title>Even Odd Finder App By Om Patil</title>
+		<style>
+			*{font-size:40px; text-align:center; margin:auto;}
+			body{background-color:azure;}
+			.btn{width:20%; margin:2%; border-radius:30px; }
+			.btn:hover {color:white; background-color:blue;}
+		</style>
+	</head>
+	<body>
+		<br/>
+		<h1>Even Odd Finder App</h1>
+		<br/>
+		<form onsubmit="check()">
+			<input type="number" id="num" placeholder="Enter Integer" />
+			<br/><br/>
+			<input type="submit" value="M1"  class="btn" />
+			<input type="submit" value="M2"  class="btn" />
+			<input type="submit" value="M3"  class="btn" />
+		</form>
+			<h2 id="msg"></h2>
+		<script>
+			function check()
+			{
+				event.preventDefault();
+				
+				let num = document.getElementById("num");
+				let msg = document.getElementById("msg");
+				let action = document.activeElement.value;
+		
+				if(num.value === "")
+				{
+					alert("please enter integer");
+					msg.innerHTML = "";
+					num.focus();
+					return;
+				}
+		
+				let n = parseInt(num.value);
+	
+				if(action === "M1")
+				{
+					if(n%2 == 0)
+						msg.innerHTML = "M1 --> even";
+					else
+						msg.innerHTML = "M1 --> odd";
+				}
+				else if(action === "M2")
+				{
+					switch(n%2)
+					{
+						case 0	:	msg.innerHTML = "M2 --> even";	break;
+						case 1	:	msg.innerHTML = "M2 --> odd";	break;
+					}
+				}	
+				else if(action === "M3")
+				{
+					res = (n % 2 == 0) ? "M3 --> even" : "M3 --> odd";
+					msg.innerHTML = res;
+				}
+			}
+		</script>
+	</body>
+
+</html>
